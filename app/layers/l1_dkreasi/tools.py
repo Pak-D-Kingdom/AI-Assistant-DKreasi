@@ -1,8 +1,10 @@
+import re
 from typing import Dict, Any, List
 from app.services.handoff_service import HandoffService
 
 
 class L1IntentRouter:
+    INTENT_PROFILE = "company_profile"
     INTENT_WEBSITE = "need_website"
     INTENT_INVITATION = "need_invitation"
     INTENT_CLARIFICATION = "need_clarification"
@@ -21,6 +23,7 @@ class L1IntentRouter:
             "resto", "cafe", "kafe", "salon", "klinik", "properti", "kontraktor",
             "company profile", "profil bisnis", "bisnis", "umkm", "usaha", "jualan",
             "katalog produk", "seo", "ecommerce", "webia", "perusahaan", "agency",
+            "laundry",
         ],
         INTENT_COMING_SOON: [
             "coming soon", "layanan lain", "layanan baru", "kapan rilis", "aplikasi mobile",
@@ -29,6 +32,8 @@ class L1IntentRouter:
         INTENT_SUPPORT: [
             "whatsapp", "wa", "customer service", "cs", "hubungi admin", "kontak admin",
             "chat admin", "bicara manusia", "kontak cs", "telepon", "keluhan", "komplain",
+            "mitra", "kemitraan", "partnership", "kerjasama", "kerja sama", "sales",
+            "menghubungi", "kontak resmi", "email",
         ],
     }
 
@@ -36,10 +41,21 @@ class L1IntentRouter:
     def detect_and_route(cls, query: str) -> Dict[str, Any]:
         normalized = query.lower().strip()
 
+        if any(phrase in normalized for phrase in ["apa itu d-kreasi", "apa itu dkreasi", "unit bisnis", "tentang d-kreasi", "tentang dkreasi"]):
+            return {
+                "intent": cls.INTENT_PROFILE,
+                "confidence": 0.95,
+                "action": "inform",
+                "target_url": None,
+                "button_text": None,
+                "service_name": "Ekosistem D-KREASI",
+                "clarification_question": None,
+            }
+
         scores = {intent: 0 for intent in cls.INTENT_KEYWORDS}
         for intent, keywords in cls.INTENT_KEYWORDS.items():
             for kw in keywords:
-                if kw in normalized:
+                if re.search(rf"\b{re.escape(kw)}\b", normalized):
                     scores[intent] += 1
 
         top_intent = max(scores, key=scores.get)
@@ -68,6 +84,8 @@ class L1IntentRouter:
                 cat_param = "beauty"
             elif any(w in normalized for w in ["bengkel", "otomotif", "motor", "mobil"]):
                 cat_param = "automotive"
+            elif any(w in normalized for w in ["laundry", "cuci", "cleaning", "renovasi", "ac"]):
+                cat_param = "home-services"
             elif any(w in normalized for w in ["toko", "retail", "baju", "olshop", "produk"]):
                 cat_param = "retail"
             elif any(w in normalized for w in ["petshop", "kucing", "anjing", "hewan"]):

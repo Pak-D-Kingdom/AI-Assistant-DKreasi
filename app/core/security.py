@@ -1,9 +1,19 @@
+import secrets
 from typing import Optional
-from fastapi import Header, Request
+from fastapi import Header, HTTPException, Request
 from app.core.config import get_settings
 from app.core.context import RequestContext
 
 settings = get_settings()
+
+
+async def require_internal_api_key(
+    x_internal_api_key: Optional[str] = Header(None),
+) -> None:
+    """Protect tenant endpoints when a deployment secret is configured."""
+    expected = settings.INTERNAL_API_KEY.strip()
+    if expected and not secrets.compare_digest(x_internal_api_key or "", expected):
+        raise HTTPException(status_code=401, detail="Kredensial layanan internal tidak valid.")
 
 # Default sites for initial bootstrap
 BUILTIN_SITES = {

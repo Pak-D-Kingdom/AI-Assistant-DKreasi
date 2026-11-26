@@ -1444,17 +1444,32 @@ ul.pakde-ai-list {
 
 @media (max-width: 480px) {
     .pakde-ai-widget {
-        right: 16px;
-        bottom: 16px;
+        right: 12px;
+        bottom: 12px;
     }
 
     .pakde-ai-panel {
-        right: -8px;
+        right: 0;
         bottom: 64px;
-        width: calc(100vw - 32px);
-        height: calc(100dvh - 100px);
+        width: calc(100vw - 24px);
+        height: min(600px, calc(var(--pakde-vvh, 100dvh) - 88px));
+        max-height: calc(var(--pakde-vvh, 100dvh) - 88px);
+        min-height: 0;
         border-radius: 20px;
     }
+}
+
+.pakde-ai-limit-warn {
+    font-size: 11px;
+    color: #f59e0b;
+    padding: 4px 14px 0;
+    line-height: 1.3;
+    display: none;
+}
+
+.pakde-ai-limit-warn.is-visible {
+    display: block;
+}
 
     
 /* Sembunyikan pop-up proaktif ketika panel chat sedang terbuka */

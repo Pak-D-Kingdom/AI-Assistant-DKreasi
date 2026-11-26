@@ -55,8 +55,23 @@ Bisa! D'Karsa mendukung fitur **Multi-Event (Rangkaian Acara)**. Calon pemesan d
 - Dilengkapi penghitung waktu mundur (*countdown timer*) otomatis yang dinamis menyesuaikan dengan jadwal acara terdekat.
 - Tidak ada biaya tambahan untuk menambah rangkaian acara dalam satu undangan digital Anda.
 
-## 10. Berapa lama undangan aktif setelah pembayaran dilakukan?
-**Langsung aktif seketika (Instan)!** Sistem D'Karsa terhubung langsung secara realtime dengan Midtrans Payment Gateway. Begitu Anda menyelesaikan pembayaran via QRIS, GoPay, ShopeePay, Virtual Account bank (BCA, Mandiri, BRI, BNI), atau Kartu Kredit, sistem langsung memverifikasi transaksi secara otomatis dari server perbankan. Link undangan digital Anda langsung aktif berstatus resmi dan siap dibagikan ke seluruh tamu undangan saat itu juga tanpa perlu konfirmasi manual dari admin.
+## 10. Berapa lama undangan aktif setelah pembayaran dilakukan dan bagaimana cara cek statusnya?
+- **Pembayaran Otomatis via Midtrans (QRIS, GoPay, ShopeePay, Virtual Account BCA/Mandiri/BRI/BNI, Kartu Kredit):** **Langsung aktif seketika (Instan)!** Begitu pembayaran QRIS selesai, sistem D'Karsa langsung memverifikasi transaksi secara real-time dan link undangan Anda langsung aktif tanpa perlu menunggu konfirmasi admin.
+- **Pembayaran Transfer Manual via WhatsApp CS:** Setelah mengirim bukti transfer ke admin, aktivasi diproses manual oleh tim (estimasi 5–15 menit pada jam operasional).
+- **Cara Mengecek Status Undangan:** Buka halaman **Status Pesanan / Riwayat Order** di website D'Karsa (atau klik link konfirmasi pesanan yang muncul setelah checkout), lalu periksa apakah status sudah berubah menjadi **Lunas / Aktif** dan salin link undangan Anda. Jika status belum berubah setelah bayar QRIS, hubungi CS WhatsApp resmi D'Karsa dengan menyertakan nomor pesanan.
 
 ## 11. Apakah saya bisa melihat tampilan undangan saya sebelum melakukan pembayaran?
 Bisa! D'Karsa menyediakan fitur **Live Preview Sync** di halaman formulir online `/buat-undangan`. Saat Anda mengetikkan nama, memilih tanggal acara, memilih musik latar, atau mengunggah foto, pratinjau undangan di layar akan langsung tersinkronisasi secara realtime memperlihatkan hasil undangan Anda sebelum Anda melakukan konfirmasi checkout dan pembayaran. Selain itu, Anda juga dapat mencoba demo seluruh template siap pakai di tautan `/demo/{nama-template}` kapan saja.
+
+## 12. Panduan Langkah demi Langkah Mengganti Lagu & Menambahkan Nomor Rekening Amplop Digital
+Bagi calon pengantin yang menyusun undangan melalui **Online Builder D'Karsa**:
+1. **Menambahkan Nomor Rekening Amplop Digital (Langkah 5: Amplop Digital & Kado):**
+   - Masuk ke **Langkah 5** (*Amplop Digital & Tanda Kasih*) pada formulir builder (tersedia mulai Paket Premium ke atas).
+   - Pilih nama Bank/E-Wallet (misalnya BCA, Mandiri, BRI, BNI, GoPay, atau DANA), ketik **Nomor Rekening**, dan isi **Nama Pemilik Rekening** dengan benar.
+   - Anda juga bisa menambahkan rekening kedua atau mengisi alamat pengiriman kado fisik bila diperlukan.
+2. **Mengganti Lagu / Musik Latar (Langkah 6: Galeri, Musik & Kontak Pemesan):**
+   - Lanjutkan ke **Langkah 6** pada bagian **Musik Latar**.
+   - Pilih **Pilih dari Pustaka** untuk mencari dan memilih lagu romantis bawaan (klik tombol **▶** untuk mendengarkan pratinjau), **atau** pilih **Unggah File Sendiri** untuk mengupload file lagu pribadi (format MP3/WAV/M4A maksimal 10 MB).
+   - Atur **Mulai Detik Ke-** (*Audio Start Offset*) jika ingin lagu langsung berputar melewati bagian intro.
+3. **Cek Pratinjau & Simpan:**
+   - Pastikan lagu dan data rekening sudah tampil rapi di panel **Live Preview** di sisi layar, lalu lanjutkan ke proses checkout/simpan. Jika memesan lewat **Layanan Terima Beres**, cukup kirimkan judul lagu/file MP3 serta nomor rekening ke WhatsApp CS D'Karsa agar langsung dipasangkan oleh tim kami.

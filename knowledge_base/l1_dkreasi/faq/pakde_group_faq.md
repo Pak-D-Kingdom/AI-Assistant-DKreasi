@@ -11,5 +11,7 @@ D-KREASI menaungi dua lini layanan digital utama:
 ## Apakah D-KREASI melayani pemesanan langsung?
 D-KREASI adalah platform pemandu. Pemesanan layanan diarahkan ke platform masing-masing (Undangan Digital D'Karsa dan Website Bisnis WEBIA) atau melalui Customer Support resmi.
 
-## Bagaimana cara menghubungi tim manusia (Customer Service)?
-Customer Service resmi dapat dihubungi langsung melalui nomor WhatsApp resmi yang tertera pada platform D-KREASI.
+## Bagaimana cara menjadi mitra atau menghubungi tim Sales / Customer Service D-KREASI?
+Untuk informasi kemitraan, kerja sama bisnis, konsultasi sales, maupun bantuan Customer Service resmi, Anda dapat menghubungi tim D-KREASI melalui:
+- **WhatsApp Resmi:** +62 896-0305-6349 (https://wa.me/6289603056349)
+- **Portal Resmi:** https://d-kreasi.com (untuk layanan Website Bisnis kunjungi https://webia.id dan Undangan Digital kunjungi https://dkarsa.id)

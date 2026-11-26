@@ -11,16 +11,20 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.security import get_request_context
+from app.core.security import get_request_context, require_internal_api_key
 from app.core.context import RequestContext
 from app.db import models
 from app.db.database import get_db
 from app.pipeline.orchestrator import PipelineOrchestrator
+from app.core.config import get_settings
+from app.services.rate_limit_service import ChatRateLimiter
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["Chat"])
 orchestrator = PipelineOrchestrator()
+settings = get_settings()
+chat_rate_limiter = ChatRateLimiter()
 
 # ---------------------------------------------------------------------------
 # Konfigurasi validasi
@@ -141,8 +145,28 @@ async def chat_endpoint(
     if is_tenant_layer:
         if not tenant_id:
             raise HTTPException(status_code=400, detail="tenant_id wajib diisi untuk layer L4.")
+        await require_internal_api_key(
+            x_internal_api_key=raw_request.headers.get("x-internal-api-key"),
+        )
         if VALIDATE_TENANT_EXISTS:
             await _ensure_tenant_exists(db, tenant_id)
+
+    client_host = raw_request.client.host if raw_request.client else "unknown"
+    limit_key = ":".join([
+        client_host,
+        _layer_value(context),
+        tenant_id or getattr(context, "site_id", "public"),
+    ])
+    retry_after = await chat_rate_limiter.retry_after(
+        key=limit_key,
+        limit=settings.CHAT_RATE_LIMIT_PER_MINUTE,
+    )
+    if retry_after:
+        raise HTTPException(
+            status_code=429,
+            detail="Terlalu banyak permintaan chat. Silakan coba lagi sebentar.",
+            headers={"Retry-After": str(retry_after)},
+        )
 
     # 3. Session: diberi awalan tenant agar sesi/riwayat tidak tercampur antar tenant
     raw_session = (req.session_id or "").strip()

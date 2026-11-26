@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     LLM_TEMPERATURE: float = 0.2
     LLM_MAX_TOKENS: int = 2048
     LLM_TIMEOUT: int = 60
+    CHAT_RATE_LIMIT_PER_MINUTE: int = 60
 
     # Database & Storage
     BASE_DIR: str = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -35,6 +36,7 @@ class Settings(BaseSettings):
     # Customer Support WhatsApp Handoff
     AI_CS_WHATSAPP: str = "6289603056349"
     AI_CS_DEFAULT_MESSAGE: str = "Halo CS, saya ingin berkonsultasi mengenai layanan D-KREASI."
+    INTERNAL_API_KEY: str = ""
 
     model_config = SettingsConfigDict(
         env_file=os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"),

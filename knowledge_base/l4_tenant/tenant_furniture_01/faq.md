@@ -1,4 +1,5 @@
-# WoodenLane Furniture - Tanya Jawab (FAQ)
+Pertanyaan: FAQ
+Jawaban: # WoodenLane Furniture - Tanya Jawab (FAQ)
 
 ## Tanya Jawab Umum
 - **Q: Berapa lama waktu pengerjaan custom furniture?**

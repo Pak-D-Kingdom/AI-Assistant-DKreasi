@@ -1,4 +1,5 @@
-# Bengkel PakDe Motor Jaya - Tanya Jawab (FAQ)
+Pertanyaan: FAQ
+Jawaban: # Bengkel PakDe Motor Jaya - Tanya Jawab (FAQ)
 
 ## Tanya Jawab (FAQ)
 - **Q: Apakah harus booking terlebih dahulu jika ingin servis?**

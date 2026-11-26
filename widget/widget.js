@@ -22,6 +22,7 @@
     // Konstanta & util
     // ------------------------------------------------------------------
     const MAX_HISTORY = 10; // jumlah pesan terakhir yang dikirim ke backend
+    const MAX_INPUT_LENGTH = 1000; // batas maksimal karakter input user
     const DEFAULT_WA_URL = 'https://wa.me/6289603056349';
 
     const esc = (s) => String(s ?? '')
@@ -281,8 +282,9 @@
                 </div>
             </div>
 
+            <div class="pakde-ai-limit-warn" id="pakde-ai-limit-warn" aria-live="polite"></div>
             <form class="pakde-ai-form" id="pakde-ai-form">
-                <textarea id="pakde-ai-input" rows="1" placeholder="Tulis pesan Anda di sini..." autocomplete="off"></textarea>
+                <textarea id="pakde-ai-input" rows="1" maxlength="${MAX_INPUT_LENGTH}" placeholder="Tulis pesan Anda di sini..." autocomplete="off"></textarea>
                 <button type="submit" id="pakde-ai-send" disabled aria-label="Kirim">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
                         <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -318,6 +320,7 @@
     const messages = container.querySelector('#pakde-ai-messages');
     const form = container.querySelector('#pakde-ai-form');
     const input = container.querySelector('#pakde-ai-input');
+    const limitWarn = container.querySelector('#pakde-ai-limit-warn');
     const sendBtn = container.querySelector('#pakde-ai-send');
     const typing = container.querySelector('#pakde-ai-typing');
     const chipsContainer = container.querySelector('#pakde-ai-chips');
@@ -803,7 +806,43 @@
         b.addEventListener('click', (e) => { e.preventDefault(); togglePanel(true); });
     });
 
+    let limitWarnTimer = null;
+    const showLimitWarning = (msg) => {
+        if (!limitWarn) return;
+        limitWarn.textContent = msg;
+        limitWarn.classList.add('is-visible');
+        if (limitWarnTimer) clearTimeout(limitWarnTimer);
+        limitWarnTimer = setTimeout(() => {
+            limitWarn.classList.remove('is-visible');
+        }, 3500);
+    };
+
+    const syncViewportHeight = () => {
+        const vvh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        container.style.setProperty('--pakde-vvh', `${Math.round(vvh)}px`);
+    };
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncViewportHeight);
+        window.visualViewport.addEventListener('scroll', syncViewportHeight);
+        syncViewportHeight();
+    }
+
+    input.addEventListener('focus', () => {
+        syncViewportHeight();
+        setTimeout(() => {
+            if (messages) messages.scrollTop = messages.scrollHeight;
+        }, 180);
+    });
+
     input.addEventListener('input', () => {
+        if (input.value.length > MAX_INPUT_LENGTH) {
+            input.value = input.value.slice(0, MAX_INPUT_LENGTH);
+            showLimitWarning(`Pesan dipotong ke batas maksimal ${MAX_INPUT_LENGTH} karakter.`);
+        } else if (input.value.length === MAX_INPUT_LENGTH) {
+            showLimitWarning(`Batas maksimal ${MAX_INPUT_LENGTH} karakter tercapai.`);
+        } else if (limitWarn) {
+            limitWarn.classList.remove('is-visible');
+        }
         input.style.height = 'auto';
         input.style.height = `${Math.min(input.scrollHeight, 100)}px`;
         sendBtn.disabled = input.value.trim().length === 0;
@@ -935,6 +974,11 @@
         return group;
     };
 
+    const isNearBottom = (el, threshold = 72) => {
+        if (!el) return true;
+        return (el.scrollHeight - el.scrollTop - el.clientHeight) <= threshold;
+    };
+
     const createStreamingBubble = () => {
         const group = document.createElement('div');
         group.className = 'pakde-ai-msg-group pakde-ai-msg-group--assistant';
@@ -946,8 +990,11 @@
         messages.scrollTop = messages.scrollHeight;
         return {
             update: (fullText) => {
+                const stickToBottom = isNearBottom(messages);
                 bubble.innerHTML = renderMarkdown(fullText);
-                messages.scrollTop = messages.scrollHeight;
+                if (stickToBottom) {
+                    messages.scrollTop = messages.scrollHeight;
+                }
             },
             element: bubble,
         };
@@ -1189,8 +1236,12 @@
     // Kirim pesan
     // ------------------------------------------------------------------
     const sendMessage = async (text) => {
-        const query = text ? text.trim() : input.value.trim();
+        let query = text ? text.trim() : input.value.trim();
         if (!query) return;
+        if (query.length > MAX_INPUT_LENGTH) {
+            query = query.slice(0, MAX_INPUT_LENGTH);
+            showLimitWarning(`Pesan terlalu panjang, dipotong ke ${MAX_INPUT_LENGTH} karakter.`);
+        }
 
         // Pengaman: bila tenant berubah tanpa melewati setter, reset dulu
         const liveTenant = window.__PAKDE_TENANT_ID ? String(window.__PAKDE_TENANT_ID) : '';

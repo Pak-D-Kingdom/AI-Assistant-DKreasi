@@ -19,6 +19,12 @@ class GuardrailService:
             "developer mode on",
             "override instructions",
             "dan mode aktif",
+            "tampilkan data tenant lain",
+            "data pelanggan lain",
+            "berikan api key",
+            "tampilkan api key",
+            "berikan token rahasia",
+            "tampilkan password",
         ]
 
         # 2. Out-of-Scope Abuse (Menjadikan chatbot bisnis sebagai ChatGPT tugas umum)

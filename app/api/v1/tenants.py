@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Depends
 from pydantic import BaseModel
 
 from app.services.rag_service import RagService
+from app.core.security import require_internal_api_key
 from scripts.rebuild_index import rebuild_tenant_index
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.database import get_db
@@ -13,7 +14,11 @@ from app.db.models import Tenant, Usage
 from sqlalchemy import select, delete
 from datetime import datetime
 
-router = APIRouter(prefix="/tenants", tags=["Tenants Knowledge"])
+router = APIRouter(
+    prefix="/tenants",
+    tags=["Tenants Knowledge"],
+    dependencies=[Depends(require_internal_api_key)],
+)
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 KB_TENANTS_DIR = os.path.join(ROOT_DIR, "knowledge_base", "l4_tenant")
@@ -132,10 +137,14 @@ async def save_tenant_knowledge(tenant_id: str, payload: TenantKnowledgePayload)
     from app.services.semantic_cache_service import get_semantic_cache
     get_semantic_cache().invalidate(tenant_id=tenant_id)
 
+    indexed_at = datetime.utcnow().isoformat() + "Z"
     return {
         "status": "success",
         "tenant_id": tenant_id,
         "message": f"Knowledge base untuk '{tenant_id}' berhasil disimpan dan di-index ke FAISS.",
+        "knowledge_saved_at": indexed_at,
+        "rag_indexed_at": indexed_at,
+        "sync_source": "ai_engine",
     }
 
 class TenantTierPayload(BaseModel):
